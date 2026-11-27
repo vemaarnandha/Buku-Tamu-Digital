@@ -153,10 +153,12 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
 
 ### Temuan tinggi/sedang
 
-#### F-09: Status page menampilkan arahan pada status `selesai` dan `tidak_terlayani`
+#### F-09: Status page menampilkan arahan pada status `selesai` dan `tidak_terlayani` — FIXED
+- Status: Selesai pada 28 November 2026
 - File: `resources/js/Pages/Guest/Status.tsx`
 - Masalah: blok arahan tampil jika `!isDiproses && !isPerluDitinjau && kunjungan.unit`.
-- Dampak: kunjungan selesai/tidak terlayani tetap menampilkan “Silakan ke …”.
+- Dampak sebelum perbaikan: kunjungan selesai/tidak terlayani tetap menampilkan “Silakan ke …”.
+- Bukti setelah perbaikan: arahan hanya ditampilkan jika status bukan `selesai` dan bukan `tidak_terlayani`; build dan TypeScript lulus.
 
 #### F-10: Asisten FAQ tidak dapat diakses
 - File: `routes/web.php`, `app/Http/Controllers/FaqController.php`, `resources/js/Pages/Faq/Index.tsx`

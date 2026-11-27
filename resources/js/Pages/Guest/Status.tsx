@@ -34,6 +34,13 @@ export default function Status({ kunjungan }: { kunjungan: Kunjungan }) {
     const isDiproses = kunjungan.klasifikasi_status === 'diproses';
     const isPerluDitinjau = kunjungan.klasifikasi_status === 'perlu_ditinjau';
     const isSelesai = kunjungan.status === 'selesai';
+    const isTidakTerlayani = kunjungan.status === 'tidak_terlayani';
+    const isArahan =
+        !isDiproses &&
+        !isPerluDitinjau &&
+        !isSelesai &&
+        !isTidakTerlayani &&
+        kunjungan.unit !== null;
 
     return (
         <>
@@ -69,10 +76,10 @@ export default function Status({ kunjungan }: { kunjungan: Kunjungan }) {
                             </div>
                         )}
 
-                        {!isDiproses && !isPerluDitinjau && kunjungan.unit && (
+                        {isArahan && (
                             <div className="rounded-lg border border-emerald-400/40 bg-emerald-500/10 p-4 text-sm text-emerald-200">
                                 <p className="text-lg font-semibold">
-                                    Silakan ke {kunjungan.unit.lokasi_ruang}
+                                    Silakan ke {kunjungan.unit!.lokasi_ruang}
                                 </p>
                                 {kunjungan.pegawai && (
                                     <p className="mt-1">
