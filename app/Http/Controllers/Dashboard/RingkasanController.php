@@ -123,6 +123,22 @@ class RingkasanController extends Controller
 
         $ringkasan = 'Statistik minggu lalu: total '.$stats['total'].', tidak terlayani '.$stats['tidak_terlayani'].', rata-rata rating '.($stats['rata_rata_rating'] ?? '-').'.';
 
+        $perUnitText = collect($perUnit)
+            ->map(fn ($row) => ($row['unit'] ?? 'Tanpa unit').': '.($row['total'] ?? 0))
+            ->implode(', ');
+
+        if ($perUnitText !== '') {
+            $ringkasan .= ' Per unit: '.$perUnitText.'.';
+        }
+
+        $kategoriText = collect($kategoriTerbanyak)
+            ->map(fn ($row) => ($row['kategori'] ?? '-').' ('.($row['total'] ?? 0).')')
+            ->implode(', ');
+
+        if ($kategoriText !== '') {
+            $ringkasan .= ' Kategori terbanyak: '.$kategoriText.'.';
+        }
+
         foreach ($models as $model) {
             try {
                 $response = Http::withToken((string) config('ai.api_key'))

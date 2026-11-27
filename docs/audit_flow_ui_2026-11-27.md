@@ -230,9 +230,11 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
 - Masalah: `jabatan` dan `no_wa` nullable di controller, tetapi migration mewajibkan.
 - Bukti setelah perbaikan: `store()` dan `update()` memvalidasi `jabatan` dan `no_wa` sebagai `required`.
 
-#### F-17: Ringkasan AI tidak memakai per-unit/kategori
+#### F-17: Ringkasan AI tidak memakai per-unit/kategori — FIXED
+- Status: Selesai pada 28 November 2026
 - File: `app/Http/Controllers/Dashboard/RingkasanController.php`
 - Masalah: `$perUnit` dan `$kategoriTerbanyak` tidak dimasukkan ke prompt.
+- Bukti setelah perbaikan: prompt AI sekarang menyertakan total, tidak terlayani, rata-rata rating, per unit, dan kategori terbanyak.
 
 #### F-18: FAQ fallback bisa menjawab dari FAQ tidak relevan
 - File: `app/Services/FaqService.php`
