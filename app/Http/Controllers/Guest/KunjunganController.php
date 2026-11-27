@@ -80,6 +80,23 @@ class KunjunganController extends Controller
             $tamu = Tamu::create($data);
         }
 
+        $kunjunganAktif = Kunjungan::query()
+            ->where('tamu_id', $tamu->id)
+            ->where('status', StatusKunjungan::Menunggu)
+            ->whereIn('klasifikasi_status', [
+                KlasifikasiStatus::Diproses,
+                KlasifikasiStatus::PerluDitinjau,
+            ])
+            ->where('waktu_datang', '>=', now()->subMinutes(5))
+            ->latest('waktu_datang')
+            ->first();
+
+        if ($kunjunganAktif !== null) {
+            return redirect()->route('kunjungan.status', [
+                'kode_publik' => $kunjunganAktif->kode_publik,
+            ])->with('info', 'Kunjungan sebelumnya masih diproses.');
+        }
+
         $kodePublik = $this->generateKodePublik();
 
         $kunjungan = Kunjungan::create([

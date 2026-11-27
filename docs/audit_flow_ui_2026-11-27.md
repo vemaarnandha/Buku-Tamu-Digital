@@ -115,10 +115,12 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
 - Dampak sebelum perbaikan: jam layanan, rating hari ini, dan waktu tampil dapat salah.
 - Bukti setelah perbaikan: `config('app.timezone')` = `Asia/Jakarta`; `now()` = `2026-11-27T23:55:14+07:00`; `today()` = `2026-11-27`.
 
-#### F-05: Submit ganda tidak dicegah di server
+#### F-05: Submit ganda tidak dicegah di server — FIXED
+- Status: Selesai pada 28 November 2026
 - File: `app/Http/Controllers/Guest/KunjunganController.php`
 - Masalah: `store()` selalu membuat `kunjungan` baru.
 - Desain Fase 3 menyebut validasi server mencegah submit ganda; saat ini belum ada.
+- Bukti setelah perbaikan: submit kedua dengan nomor HP yang sama dalam 5 menit mengembalikan redirect ke status kunjungan aktif; jumlah kunjungan tidak bertambah.
 
 #### F-06: `waktu_selesai` tidak diisi saat `tidak_terlayani`
 - File: `app/Http/Controllers/Dashboard/KunjunganController.php`
