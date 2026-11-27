@@ -17,7 +17,11 @@ class TugasController extends Controller
 
         $kunjungans = Kunjungan::query()
             ->with(['tamu', 'unit', 'pegawai'])
-            ->when($pegawaiId, fn ($q) => $q->where('pegawai_id', $pegawaiId))
+            ->when(
+                $pegawaiId !== null,
+                fn ($q) => $q->where('pegawai_id', $pegawaiId),
+                fn ($q) => $q->whereRaw('1 = 0')
+            )
             ->latest('waktu_datang')
             ->limit(200)
             ->get()

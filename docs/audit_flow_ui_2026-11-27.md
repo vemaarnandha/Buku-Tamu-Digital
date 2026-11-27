@@ -101,10 +101,12 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
 - Masalah: `store()` menerima `kunjungan_id` dan hanya mengecek `exists:kunjungan,id`; tidak mengikat ke `no_hp`, tanggal hari ini, atau kepemilikan.
 - Dampak: rating dapat diberikan pada kunjungan `selesai` mana pun jika ID diketahui.
 
-#### F-03: Tugas pegawai bocor jika akun tidak terhubung
+#### F-03: Tugas pegawai bocor jika akun tidak terhubung — FIXED
+- Status: Selesai pada 27 November 2026
 - File: `app/Http/Controllers/Dashboard/TugasController.php`
 - Masalah: `when($pegawaiId, ...)` tidak membatasi hasil jika `$pegawaiId === null`.
-- Dampak: pengguna role pegawai tanpa profil `pegawai` bisa melihat semua kunjungan.
+- Dampak sebelum perbaikan: pengguna role pegawai tanpa profil `pegawai` bisa melihat semua kunjungan.
+- Bukti setelah perbaikan: login sebagai pegawai tanpa profil `pegawai`, `GET /dashboard/tugas` mengembalikan `kunjungans`, `kunjungan`, dan `items` kosong.
 
 #### F-04: Timezone aplikasi UTC, bukan Asia/Jakarta
 - File: `config/app.php`, `.env`
