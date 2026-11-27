@@ -203,9 +203,14 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
   - daftar data menampilkan aksi Detail, Edit, Hapus.
   - `npx tsc --noEmit` dan `npm run build` lulus.
 
-#### F-14: Rekap dan Ringkasan UI masih JSON dump
+#### F-14: Rekap dan Ringkasan UI masih JSON dump — FIXED
+- Status: Selesai pada 28 November 2026
 - File: `resources/js/Pages/Dashboard/Rekap/Index.tsx`, `resources/js/Pages/Dashboard/Ringkasan/Index.tsx`
 - Masalah: tidak ada filter, grafik, ekspor, cetak, narasi, tombol refresh.
+- Bukti setelah perbaikan:
+  - Rekap: filter periode/unit/status/kategori, stats, grafik, ekspor CSV, cetak.
+  - Ringkasan: stats, grafik, narasi AI, tombol refresh.
+  - `npx tsc --noEmit` dan `npm run build` lulus.
 
 #### F-15: Rating UI tidak sesuai wireframe
 - File: `resources/js/Pages/Rating/Index.tsx`
