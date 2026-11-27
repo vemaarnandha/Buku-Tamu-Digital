@@ -212,9 +212,17 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
   - Ringkasan: stats, grafik, narasi AI, tombol refresh.
   - `npx tsc --noEmit` dan `npm run build` lulus.
 
-#### F-15: Rating UI tidak sesuai wireframe
-- File: `resources/js/Pages/Rating/Index.tsx`
+#### F-15: Rating UI tidak sesuai wireframe — FIXED
+- Status: Selesai pada 28 November 2026
+- File: `resources/js/Pages/Rating/Index.tsx`, `app/Http/Controllers/RatingController.php`
 - Masalah: input angka, bukan bintang; memakai `window.location.href`; tidak menampilkan detail kunjungan.
+- Bukti setelah perbaikan:
+  - rating memakai 5 tombol bintang.
+  - tombol Cek memakai `router.get`.
+  - detail kunjungan (kode, unit, waktu) ditampilkan.
+  - error validasi ditampilkan.
+  - backend mengirim `waktu_datang` dan `waktu_selesai`.
+  - `npx tsc --noEmit` dan `npm run build` lulus.
 
 #### F-16: Validasi Pegawai tidak sinkron dengan database
 - File: `app/Http/Controllers/Dashboard/PegawaiController.php`

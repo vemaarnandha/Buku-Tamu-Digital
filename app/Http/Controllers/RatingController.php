@@ -56,6 +56,8 @@ class RatingController extends Controller
                 'id' => $kunjungan->id,
                 'kode_publik' => $kunjungan->kode_publik,
                 'unit' => $kunjungan->unit?->nama,
+                'waktu_datang' => optional($kunjungan->waktu_datang)->format('H:i'),
+                'waktu_selesai' => optional($kunjungan->waktu_selesai)->format('H:i'),
             ] : null,
             'message' => $message,
         ]);

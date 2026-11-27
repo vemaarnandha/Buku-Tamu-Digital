@@ -1,9 +1,20 @@
-import { Head, useForm } from '@inertiajs/react';
+import { Head, router, useForm } from '@inertiajs/react';
+import { Star } from 'lucide-react';
+import { useEffect } from 'react';
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+
+type Kunjungan = {
+    id: number;
+    kode_publik: string;
+    unit: string | null;
+    waktu_datang: string | null;
+    waktu_selesai: string | null;
+};
 
 export default function RatingIndex({ no_hp, kunjungan, message }: any) {
     const form = useForm({
@@ -13,14 +24,24 @@ export default function RatingIndex({ no_hp, kunjungan, message }: any) {
         komentar: '',
     });
 
+    useEffect(() => {
+        form.setData('kunjungan_id', kunjungan?.id ?? '');
+    }, [kunjungan?.id]);
+
     const cek = () => {
         if (!form.data.no_hp.trim()) return;
-        window.location.href = `/rating?no_hp=${encodeURIComponent(form.data.no_hp)}`;
+
+        router.get(
+            route('rating.index'),
+            { no_hp: form.data.no_hp },
+            { preserveState: true, preserveScroll: true },
+        );
     };
 
     return (
         <>
-            <Head title="Rating" />
+            <Head title="Beri Rating" />
+
             <main className="flex min-h-screen items-center justify-center bg-background px-4 py-8">
                 <Card className="w-full max-w-xl">
                     <CardHeader>
@@ -39,6 +60,9 @@ export default function RatingIndex({ no_hp, kunjungan, message }: any) {
                                     Cek
                                 </Button>
                             </div>
+                            {form.errors.no_hp && (
+                                <p className="text-sm text-destructive">{form.errors.no_hp}</p>
+                            )}
                         </div>
 
                         {message && <p className="text-sm text-muted-foreground">{message}</p>}
@@ -47,28 +71,52 @@ export default function RatingIndex({ no_hp, kunjungan, message }: any) {
                             <form
                                 onSubmit={(e) => {
                                     e.preventDefault();
-                                    form.post('/rating');
+                                    form.post(route('rating.store'));
                                 }}
-                                className="space-y-3"
+                                className="space-y-4"
                             >
-                                <p className="text-sm">Kunjungan: {kunjungan.kode_publik}</p>
-                                <div className="space-y-2">
-                                    <Label>Nilai (1-5)</Label>
-                                    <Input
-                                        type="number"
-                                        min={1}
-                                        max={5}
-                                        value={form.data.nilai}
-                                        onChange={(e) => form.setData('nilai', Number(e.target.value))}
-                                    />
+                                <div className="rounded-lg border border-white/10 bg-card/55 p-3 text-sm">
+                                    <p className="font-medium">{kunjungan.kode_publik}</p>
+                                    <p className="text-muted-foreground">
+                                        {kunjungan.unit ?? 'Unit'} · {kunjungan.waktu_datang ?? '-'}
+                                        {kunjungan.waktu_selesai ? `–${kunjungan.waktu_selesai}` : ''}
+                                    </p>
                                 </div>
+
                                 <div className="space-y-2">
-                                    <Label>Komentar</Label>
+                                    <Label>Seberapa puas Anda?</Label>
+                                    <div className="flex gap-1">
+                                        {[1, 2, 3, 4, 5].map((value) => (
+                                            <button
+                                                key={value}
+                                                type="button"
+                                                onClick={() => form.setData('nilai', value)}
+                                                className="rounded p-1 text-amber-400 transition hover:scale-110"
+                                                aria-label={`Beri ${value} bintang`}
+                                            >
+                                                <Star
+                                                    className="size-8"
+                                                    fill={value <= form.data.nilai ? 'currentColor' : 'none'}
+                                                />
+                                            </button>
+                                        ))}
+                                    </div>
+                                    {form.errors.nilai && (
+                                        <p className="text-sm text-destructive">{form.errors.nilai}</p>
+                                    )}
+                                </div>
+
+                                <div className="space-y-2">
+                                    <Label>Komentar (opsional)</Label>
                                     <Textarea
                                         value={form.data.komentar}
                                         onChange={(e) => form.setData('komentar', e.target.value)}
                                     />
+                                    {form.errors.komentar && (
+                                        <p className="text-sm text-destructive">{form.errors.komentar}</p>
+                                    )}
                                 </div>
+
                                 <Button type="submit" disabled={form.processing}>
                                     Kirim Rating
                                 </Button>
