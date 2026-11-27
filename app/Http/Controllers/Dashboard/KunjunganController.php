@@ -141,19 +141,41 @@ class KunjunganController extends Controller
     {
         $this->authorize('assignPegawai', $kunjungan);
 
+        if (in_array($kunjungan->status, [StatusKunjungan::Selesai, StatusKunjungan::TidakTerlayani], true)) {
+            return redirect()->back()->withErrors([
+                'pegawai_id' => 'Pegawai hanya dapat ditugaskan sebelum kunjungan selesai atau tidak terlayani.',
+            ]);
+        }
+
         $validated = $request->validate([
             'pegawai_id' => ['nullable', 'integer', 'exists:pegawai,id'],
         ]);
 
-        if (array_key_exists('pegawai_id', $validated)) {
-            $pegawai = $validated['pegawai_id'] ? Pegawai::find($validated['pegawai_id']) : null;
+        if (! array_key_exists('pegawai_id', $validated)) {
+            return redirect()->back()->with('success', 'Pegawai diperbarui.');
+        }
 
-            $kunjungan->forceFill(['pegawai_id' => $pegawai?->id])->save();
+        $pegawai = $validated['pegawai_id'] ? Pegawai::find($validated['pegawai_id']) : null;
 
-            if ($pegawai) {
-                $pegawai->forceFill(['terakhir_ditugaskan_pada' => now()])->save();
-                KirimNotifikasiKunjungan::dispatch($kunjungan->fresh());
+        if ($pegawai !== null) {
+            if (! $pegawai->aktif || ! $pegawai->bisa_menerima_tamu) {
+                return redirect()->back()->withErrors([
+                    'pegawai_id' => 'Pegawai tidak aktif atau tidak dapat menerima tamu.',
+                ]);
             }
+
+            if ($kunjungan->unit_id === null || $pegawai->unit_id !== $kunjungan->unit_id) {
+                return redirect()->back()->withErrors([
+                    'pegawai_id' => 'Pegawai harus berasal dari unit yang sama dengan kunjungan.',
+                ]);
+            }
+        }
+
+        $kunjungan->forceFill(['pegawai_id' => $pegawai?->id])->save();
+
+        if ($pegawai !== null) {
+            $pegawai->forceFill(['terakhir_ditugaskan_pada' => now()])->save();
+            KirimNotifikasiKunjungan::dispatch($kunjungan->fresh());
         }
 
         return redirect()->back()->with('success', 'Pegawai diperbarui.');

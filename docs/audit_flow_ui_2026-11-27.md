@@ -129,10 +129,15 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
 - Desain §4.1: `waktu_selesai` diisi saat `selesai` atau `tidak_terlayani`.
 - Bukti setelah perbaikan: status kunjungan uji diubah menjadi `tidak_terlayani`, `waktu_selesai` terisi `2026-11-28T00:06:00+00:00`, dan `alasan_tidak_terlayani` tersimpan.
 
-#### F-07: Pegawai dapat ditugaskan lintas unit dan tanpa guard status
+#### F-07: Pegawai dapat ditugaskan lintas unit dan tanpa guard status — FIXED
+- Status: Selesai pada 28 November 2026
 - File: `app/Http/Controllers/Dashboard/KunjunganController.php`
 - Masalah: `pegawai()` tidak memastikan pegawai berada di unit yang sama dan tidak memeriksa status kunjungan.
-- Dampak: penugasan bisa melanggar aturan bisnis.
+- Dampak sebelum perbaikan: penugasan bisa melanggar aturan bisnis.
+- Bukti setelah perbaikan:
+  - assign pegawai dari unit berbeda pada kunjungan unit 1 ditolak, `pegawai_id` tetap 2.
+  - assign pegawai dari unit yang sama berhasil, `pegawai_id` berubah menjadi 1.
+  - assign pegawai pada kunjungan berstatus `selesai` ditolak, `pegawai_id` tetap null.
 
 #### F-08: Test suite tidak bisa dijalankan
 - File: `phpunit.xml`, `bootstrap/cache/config.php`
