@@ -37,8 +37,8 @@ class PegawaiController extends Controller
             'user_id' => ['nullable', 'integer', 'exists:users,id', 'unique:pegawai,user_id'],
             'unit_id' => ['required', 'integer', 'exists:units,id'],
             'nama' => ['required', 'string', 'max:255'],
-            'jabatan' => ['nullable', 'string', 'max:255'],
-            'no_wa' => ['nullable', 'string', 'max:30'],
+            'jabatan' => ['required', 'string', 'max:255'],
+            'no_wa' => ['required', 'string', 'max:30'],
             'email' => ['nullable', 'email', 'max:255'],
             'aktif' => ['boolean'],
             'bisa_menerima_tamu' => ['boolean'],
@@ -61,6 +61,7 @@ class PegawaiController extends Controller
     public function show(Pegawai $pegawai): Response
     {
         $pegawai->load(['unit', 'user']);
+
         return Inertia::render('Dashboard/Pegawai/Show', ['pegawai' => $pegawai]);
     }
 
@@ -79,8 +80,8 @@ class PegawaiController extends Controller
             'user_id' => ['nullable', 'integer', 'exists:users,id', Rule::unique('pegawai', 'user_id')->ignore($pegawai->id)],
             'unit_id' => ['required', 'integer', 'exists:units,id'],
             'nama' => ['required', 'string', 'max:255'],
-            'jabatan' => ['nullable', 'string', 'max:255'],
-            'no_wa' => ['nullable', 'string', 'max:30'],
+            'jabatan' => ['required', 'string', 'max:255'],
+            'no_wa' => ['required', 'string', 'max:30'],
             'email' => ['nullable', 'email', 'max:255'],
             'aktif' => ['boolean'],
             'bisa_menerima_tamu' => ['boolean'],

@@ -224,9 +224,11 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
   - backend mengirim `waktu_datang` dan `waktu_selesai`.
   - `npx tsc --noEmit` dan `npm run build` lulus.
 
-#### F-16: Validasi Pegawai tidak sinkron dengan database
+#### F-16: Validasi Pegawai tidak sinkron dengan database — FIXED
+- Status: Selesai pada 28 November 2026
 - File: `app/Http/Controllers/Dashboard/PegawaiController.php`
 - Masalah: `jabatan` dan `no_wa` nullable di controller, tetapi migration mewajibkan.
+- Bukti setelah perbaikan: `store()` dan `update()` memvalidasi `jabatan` dan `no_wa` sebagai `required`.
 
 #### F-17: Ringkasan AI tidak memakai per-unit/kategori
 - File: `app/Http/Controllers/Dashboard/RingkasanController.php`
