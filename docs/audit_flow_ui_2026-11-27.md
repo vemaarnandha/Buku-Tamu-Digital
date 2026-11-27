@@ -160,10 +160,16 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
 - Dampak sebelum perbaikan: kunjungan selesai/tidak terlayani tetap menampilkan “Silakan ke …”.
 - Bukti setelah perbaikan: arahan hanya ditampilkan jika status bukan `selesai` dan bukan `tidak_terlayani`; build dan TypeScript lulus.
 
-#### F-10: Asisten FAQ tidak dapat diakses
-- File: `routes/web.php`, `app/Http/Controllers/FaqController.php`, `resources/js/Pages/Faq/Index.tsx`
+#### F-10: Asisten FAQ tidak dapat diakses — FIXED
+- Status: Selesai pada 28 November 2026
+- File: `routes/web.php`, `app/Http/Controllers/FaqController.php`, `resources/js/Pages/Faq/Index.tsx`, `resources/js/Pages/Guest/Status.tsx`
 - Masalah: `GET /faq` tidak terdaftar; UI FAQ placeholder; tidak ada chat.
 - `Guest/Status.tsx` hanya menulis “Asisten FAQ tersedia di meja resepsionis”.
+- Bukti setelah perbaikan:
+  - `GET /faq` terdaftar dan merender `Faq/Index`.
+  - halaman FAQ memiliki input, tombol kirim, loading state, jawaban, dan sumber FAQ.
+  - `Guest/Status.tsx` memiliki asisten FAQ inline dengan fetch ke `/faq/tanya`.
+  - `npx tsc --noEmit` dan `npm run build` lulus.
 
 #### F-11: Dashboard Kunjungan UI belum lengkap
 - File: `resources/js/Pages/Dashboard/Kunjungan/Index.tsx`, `Show.tsx`

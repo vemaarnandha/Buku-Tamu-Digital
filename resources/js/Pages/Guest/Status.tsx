@@ -1,8 +1,9 @@
 import { Head, Link, router } from '@inertiajs/react';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Textarea } from '@/components/ui/textarea';
 
 type Kunjungan = {
     kode_publik: string;
@@ -18,7 +19,55 @@ type Kunjungan = {
     alasan_tidak_terlayani: string | null;
 };
 
+function csrfToken(): string | null {
+    const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]+)/);
+
+    return match ? decodeURIComponent(match[1]) : null;
+}
+
 export default function Status({ kunjungan }: { kunjungan: Kunjungan }) {
+    const [pertanyaanFaq, setPertanyaanFaq] = useState('');
+    const [jawabanFaq, setJawabanFaq] = useState<string | null>(null);
+    const [sumberFaq, setSumberFaq] = useState<number[]>([]);
+    const [faqLoading, setFaqLoading] = useState(false);
+    const [faqError, setFaqError] = useState<string | null>(null);
+
+    const tanyaFaq = async (e: React.FormEvent) => {
+        e.preventDefault();
+
+        if (!pertanyaanFaq.trim()) {
+            return;
+        }
+
+        setFaqLoading(true);
+        setFaqError(null);
+
+        try {
+            const response = await fetch('/faq/tanya', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
+                    ...(csrfToken() ? { 'X-XSRF-TOKEN': csrfToken()! } : {}),
+                },
+                body: JSON.stringify({ pertanyaan: pertanyaanFaq }),
+            });
+
+            if (!response.ok) {
+                throw new Error('Permintaan gagal.');
+            }
+
+            const data = (await response.json()) as { jawaban: string; sumber: number[] };
+            setJawabanFaq(data.jawaban);
+            setSumberFaq(data.sumber ?? []);
+        } catch {
+            setFaqError('Asisten FAQ tidak dapat dihubungi. Silakan tanya petugas.');
+        } finally {
+            setFaqLoading(false);
+        }
+    };
+
     useEffect(() => {
         if (kunjungan.klasifikasi_status !== 'diproses') {
             return;
@@ -114,8 +163,34 @@ export default function Status({ kunjungan }: { kunjungan: Kunjungan }) {
                             </div>
                         )}
 
-                        <div className="text-xs text-muted-foreground">
-                            <p>Asisten FAQ tersedia di meja resepsionis.</p>
+                        <div className="space-y-2">
+                            <p className="text-sm font-medium">Tanya asisten FAQ</p>
+                            <form onSubmit={tanyaFaq} className="space-y-2">
+                                <Textarea
+                                    value={pertanyaanFaq}
+                                    onChange={(e) => setPertanyaanFaq(e.target.value)}
+                                    placeholder="Tulis pertanyaan Anda..."
+                                    rows={3}
+                                />
+                                <div className="flex justify-end">
+                                    <Button type="submit" disabled={faqLoading || !pertanyaanFaq.trim()}>
+                                        {faqLoading ? 'Memproses...' : 'Tanya'}
+                                    </Button>
+                                </div>
+                            </form>
+
+                            {faqError && <p className="text-sm text-destructive">{faqError}</p>}
+
+                            {jawabanFaq && (
+                                <div className="rounded-lg border border-white/10 bg-card/55 p-3 text-sm">
+                                    <p className="whitespace-pre-wrap">{jawabanFaq}</p>
+                                    {sumberFaq.length > 0 && (
+                                        <p className="mt-2 text-xs text-muted-foreground">
+                                            Sumber FAQ: {sumberFaq.join(', ')}
+                                        </p>
+                                    )}
+                                </div>
+                            )}
                         </div>
                     </CardContent>
                 </Card>

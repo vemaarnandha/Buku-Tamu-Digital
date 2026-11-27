@@ -6,16 +6,15 @@ use App\Http\Controllers\Dashboard\KunjunganController as DashboardKunjunganCont
 use App\Http\Controllers\Dashboard\PegawaiController as DashboardPegawaiController;
 use App\Http\Controllers\Dashboard\RekapController as DashboardRekapController;
 use App\Http\Controllers\Dashboard\RingkasanController as DashboardRingkasanController;
+use App\Http\Controllers\Dashboard\TugasController as DashboardTugasController;
 use App\Http\Controllers\Dashboard\UnitController as DashboardUnitController;
 use App\Http\Controllers\Dashboard\UserController as DashboardUserController;
-use App\Http\Controllers\Dashboard\TugasController as DashboardTugasController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\Guest\KunjunganController as GuestKunjunganController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RatingController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 Route::get('/', [GuestKunjunganController::class, 'create'])->name('home');
 Route::get('/kunjungan/create', [GuestKunjunganController::class, 'create'])
@@ -29,6 +28,7 @@ Route::get('/kunjungan/{kode_publik}/status', [GuestKunjunganController::class, 
 
 Route::get('/rating', [RatingController::class, 'index'])->middleware('throttle:20,1')->name('rating.index');
 Route::post('/rating', [RatingController::class, 'store'])->middleware('throttle:10,1')->name('rating.store');
+Route::get('/faq', [FaqController::class, 'index'])->name('faq.index');
 Route::post('/faq/tanya', [FaqController::class, 'ask'])->middleware('throttle:20,1')->name('faq.tanya');
 
 Route::get('/dashboard', DashboardController::class)
