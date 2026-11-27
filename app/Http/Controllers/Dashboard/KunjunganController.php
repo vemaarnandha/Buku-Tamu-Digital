@@ -79,6 +79,8 @@ class KunjunganController extends Controller
 
     public function show(Kunjungan $kunjungan): Response
     {
+        $this->authorize('view', $kunjungan);
+
         $kunjungan->load(['tamu', 'unit', 'pegawai', 'diubahOleh']);
 
         return Inertia::render('Dashboard/Kunjungan/Show', [
