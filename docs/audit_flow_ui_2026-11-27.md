@@ -171,9 +171,15 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
   - `Guest/Status.tsx` memiliki asisten FAQ inline dengan fetch ke `/faq/tanya`.
   - `npx tsc --noEmit` dan `npm run build` lulus.
 
-#### F-11: Dashboard Kunjungan UI belum lengkap
+#### F-11: Dashboard Kunjungan UI belum lengkap — FIXED
+- Status: Selesai pada 28 November 2026
 - File: `resources/js/Pages/Dashboard/Kunjungan/Index.tsx`, `Show.tsx`
 - Masalah: filter, koreksi klasifikasi, ganti pegawai, tandai tidak terlayani tidak ada.
+- Bukti setelah perbaikan:
+  - `Dashboard/Kunjungan/Index` menampilkan stats, filter status/klasifikasi/unit, checkbox perlu ditinjau/tanpa pegawai/menunggu lama, dan daftar kunjungan.
+  - `Dashboard/Kunjungan/Show` menampilkan detail kunjungan, form koreksi klasifikasi, form penugasan pegawai, dan form ubah status.
+  - `GET /dashboard/kunjungan` dan `GET /dashboard/kunjungan/{id}` mengembalikan HTTP 200.
+  - `npx tsc --noEmit` dan `npm run build` lulus.
 
 #### F-12: Dashboard Pegawai UI belum lengkap
 - File: `resources/js/Pages/Dashboard/Tugas/Index.tsx`
