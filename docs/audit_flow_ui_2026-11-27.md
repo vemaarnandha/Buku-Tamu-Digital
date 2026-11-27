@@ -181,9 +181,16 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
   - `GET /dashboard/kunjungan` dan `GET /dashboard/kunjungan/{id}` mengembalikan HTTP 200.
   - `npx tsc --noEmit` dan `npm run build` lulus.
 
-#### F-12: Dashboard Pegawai UI belum lengkap
+#### F-12: Dashboard Pegawai UI belum lengkap — FIXED
+- Status: Selesai pada 28 November 2026
 - File: `resources/js/Pages/Dashboard/Tugas/Index.tsx`
 - Masalah: tidak ada tombol “Tandai dilayani” dan “Tandai selesai”.
+- Bukti setelah perbaikan:
+  - halaman tugas menampilkan daftar tugas dengan status, unit, keperluan, dan waktu.
+  - tombol “Tandai Dilayani” tampil untuk status `menunggu`.
+  - tombol “Tandai Selesai” tampil untuk status `dilayani`.
+  - link Detail tersedia.
+  - `npx tsc --noEmit` dan `npm run build` lulus.
 
 #### F-13: Master data UI masih placeholder
 - File: 22 halaman `Dashboard/Units|Pegawai|JamLayanan|Faq|Users/*`
