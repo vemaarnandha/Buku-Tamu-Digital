@@ -236,9 +236,11 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
 - Masalah: `$perUnit` dan `$kategoriTerbanyak` tidak dimasukkan ke prompt.
 - Bukti setelah perbaikan: prompt AI sekarang menyertakan total, tidak terlayani, rata-rata rating, per unit, dan kategori terbanyak.
 
-#### F-18: FAQ fallback bisa menjawab dari FAQ tidak relevan
+#### F-18: FAQ fallback bisa menjawab dari FAQ tidak relevan — FIXED
+- Status: Selesai pada 28 November 2026
 - File: `app/Services/FaqService.php`
 - Masalah: jika tidak ada token relevan, tetap mengambil 8 FAQ pertama; jika AI gagal, mengembalikan FAQ pertama.
+- Bukti setelah perbaikan: `pilihFaq()` mengembalikan collection kosong jika tidak ada FAQ dengan skor > 0; `jawab()` mengembalikan pesan “Maaf, belum ada informasi yang tersedia. Silakan tanya petugas.” tanpa sumber.
 
 #### F-19: Konfigurasi environment tidak sesuai dokumentasi
 - File: `.env`, `README.md`

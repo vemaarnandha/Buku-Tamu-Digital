@@ -134,7 +134,7 @@ class FaqService
         $selected = $scored->filter(fn ($row) => $row['score'] > 0)->take(8);
 
         if ($selected->isEmpty()) {
-            $selected = $scored->take(8);
+            return collect();
         }
 
         return $selected->pluck('faq')->values();
