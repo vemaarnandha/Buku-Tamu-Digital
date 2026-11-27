@@ -139,11 +139,17 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
   - assign pegawai dari unit yang sama berhasil, `pegawai_id` berubah menjadi 1.
   - assign pegawai pada kunjungan berstatus `selesai` ditolak, `pegawai_id` tetap null.
 
-#### F-08: Test suite tidak bisa dijalankan
-- File: `phpunit.xml`, `bootstrap/cache/config.php`
+#### F-08: Test suite tidak bisa dijalankan — FIXED
+- Status: Selesai pada 28 November 2026
+- File: `phpunit.xml`, `.env.testing`, `config/app.php`, `.gitignore`
 - Masalah: config cache memaksa `APP_ENV=production` dan `DB_URL` Neon, sehingga PHPUnit env diabaikan.
 - Tidak ada PostgreSQL lokal di `127.0.0.1:5432`.
-- Hasil run: 16 gagal + 14 error.
+- Hasil run sebelum perbaikan: 16 gagal + 14 error.
+- Bukti setelah perbaikan:
+  - `php artisan config:clear`
+  - `.env.testing` memakai Neon branch `testing`
+  - `php artisan migrate:fresh --env=testing --seed --force` berhasil
+  - `php artisan test --compact` → 76 tests, 185 assertions, semua lulus.
 
 ### Temuan tinggi/sedang
 
