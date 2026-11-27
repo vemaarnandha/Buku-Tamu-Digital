@@ -86,12 +86,14 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
 
 ### 3.2 Temuan kritis
 
-#### F-01: `KunjunganController::show` tidak memanggil policy
+#### F-01: `KunjunganController::show` tidak memanggil policy — FIXED
+- Status: Selesai pada 27 November 2026
 - File: `app/Http/Controllers/Dashboard/KunjunganController.php`
 - Fungsi: `show(Kunjungan $kunjungan)`
 - Masalah: tidak ada `$this->authorize('view', $kunjungan)`.
-- Bukti runtime: login sebagai `pegawai.data.1@example.com`, lalu `GET /dashboard/kunjungan/1` mengembalikan `200`.
-- Dampak: pegawai dapat melihat kunjungan yang bukan miliknya, termasuk nama, nomor HP, alamat tamu.
+- Bukti sebelum perbaikan: login sebagai `pegawai.data.1@example.com`, lalu `GET /dashboard/kunjungan/1` mengembalikan `200`.
+- Bukti setelah perbaikan: `GET /dashboard/kunjungan/1` mengembalikan `403`, sedangkan `GET /dashboard/kunjungan/3` milik pegawai tetap `200`.
+- Dampak: pegawai tidak lagi dapat melihat kunjungan yang bukan miliknya.
 
 #### F-02: Rating dapat dikirim untuk `kunjungan_id` sembarang
 - File: `app/Http/Controllers/RatingController.php`
