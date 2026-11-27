@@ -242,9 +242,18 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
 - Masalah: jika tidak ada token relevan, tetap mengambil 8 FAQ pertama; jika AI gagal, mengembalikan FAQ pertama.
 - Bukti setelah perbaikan: `pilihFaq()` mengembalikan collection kosong jika tidak ada FAQ dengan skor > 0; `jawab()` mengembalikan pesan “Maaf, belum ada informasi yang tersedia. Silakan tanya petugas.” tanpa sumber.
 
-#### F-19: Konfigurasi environment tidak sesuai dokumentasi
-- File: `.env`, `README.md`
+#### F-19: Konfigurasi environment tidak sesuai dokumentasi — FIXED
+- Status: Selesai pada 28 November 2026
+- File: `.env`, `.env.testing`, `config/app.php`, `README.md`
 - Masalah: `APP_TIMEZONE` tidak ada; `DB_URL` host mengandung `-pooler`; `APP_ENV=production` di lokal.
+- Bukti setelah perbaikan:
+  - `APP_TIMEZONE=Asia/Jakarta`
+  - `APP_ENV=local`
+  - `APP_DEBUG=true`
+  - DB host production tidak lagi `-pooler`
+  - test branch DB host tidak lagi `-pooler`
+  - `config('app.timezone')` = `Asia/Jakarta`
+  - `php artisan test --compact` lulus.
 
 #### F-20: Navigasi dashboard tidak role-aware
 - File: `resources/js/Layouts/AuthenticatedLayout.tsx`
