@@ -95,7 +95,8 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
 - Bukti setelah perbaikan: `GET /dashboard/kunjungan/1` mengembalikan `403`, sedangkan `GET /dashboard/kunjungan/3` milik pegawai tetap `200`.
 - Dampak: pegawai tidak lagi dapat melihat kunjungan yang bukan miliknya.
 
-#### F-02: Rating dapat dikirim untuk `kunjungan_id` sembarang
+#### F-02: Rating dapat dikirim untuk `kunjungan_id` sembarang — FIXED
+- Status: Selesai pada 27 November 2026
 - File: `app/Http/Controllers/RatingController.php`
 - Masalah: `store()` menerima `kunjungan_id` dan hanya mengecek `exists:kunjungan,id`; tidak mengikat ke `no_hp`, tanggal hari ini, atau kepemilikan.
 - Dampak: rating dapat diberikan pada kunjungan `selesai` mana pun jika ID diketahui.

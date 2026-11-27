@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\StatusKunjungan;
 use App\Models\Kunjungan;
 use App\Models\Rating;
 use App\Models\Tamu;
@@ -65,49 +64,42 @@ class RatingController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'kunjungan_id' => ['nullable', 'integer', 'exists:kunjungan,id'],
-            'no_hp' => ['nullable', 'string'],
+            'no_hp' => ['required', 'string'],
             'nilai' => ['required', 'integer', Rule::in([1, 2, 3, 4, 5])],
             'komentar' => ['nullable', 'string', 'max:2000'],
         ]);
 
+        try {
+            $noHp = PhoneNormalizer::normalize($validated['no_hp']);
+        } catch (\InvalidArgumentException $e) {
+            return redirect()->back()->withErrors(['no_hp' => 'Nomor HP tidak valid.']);
+        }
+
+        $tamu = Tamu::where('no_hp', $noHp)->first();
+
         $kunjungan = null;
 
-        if (! empty($validated['kunjungan_id'])) {
-            $kunjungan = Kunjungan::find($validated['kunjungan_id']);
-        } elseif (! empty($validated['no_hp'])) {
-            try {
-                $noHp = PhoneNormalizer::normalize($validated['no_hp']);
-                $tamu = Tamu::where('no_hp', $noHp)->first();
-                if ($tamu) {
-                    $kunjungan = Kunjungan::query()
-                        ->where('tamu_id', $tamu->id)
-                        ->where('status', 'selesai')
-                        ->where(function ($q) {
-                            $q->whereDate('waktu_selesai', today())
-                                ->orWhere(function ($q2) {
-                                    $q2->whereNull('waktu_selesai')->whereDate('waktu_datang', today());
-                                });
-                        })
-                        ->whereDoesntHave('rating')
-                        ->latest('waktu_selesai')
-                        ->first();
-                }
-            } catch (\InvalidArgumentException $e) {
-                return redirect()->back()->withErrors(['no_hp' => 'Nomor HP tidak valid.']);
-            }
+        if ($tamu) {
+            $kunjungan = Kunjungan::query()
+                ->where('tamu_id', $tamu->id)
+                ->where('status', 'selesai')
+                ->where(function ($q) {
+                    $q->whereDate('waktu_selesai', today())
+                        ->orWhere(function ($q2) {
+                            $q2->whereNull('waktu_selesai')->whereDate('waktu_datang', today());
+                        });
+                })
+                ->whereDoesntHave('rating')
+                ->latest('waktu_selesai')
+                ->first();
         }
 
         if ($kunjungan === null) {
-            return redirect()->back()->withErrors(['kunjungan_id' => 'Kunjungan selesai tidak ditemukan.']);
-        }
-
-        if ($kunjungan->status !== StatusKunjungan::Selesai) {
-            return redirect()->back()->withErrors(['kunjungan_id' => 'Kunjungan belum selesai.']);
+            return redirect()->back()->withErrors(['no_hp' => 'Tidak ada kunjungan selesai hari ini yang bisa dinilai.']);
         }
 
         if ($kunjungan->rating()->exists()) {
-            return redirect()->back()->withErrors(['kunjungan_id' => 'Kunjungan sudah diberi rating.']);
+            return redirect()->back()->withErrors(['no_hp' => 'Kunjungan sudah diberi rating.']);
         }
 
         Rating::create([
