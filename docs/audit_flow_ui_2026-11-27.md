@@ -108,10 +108,12 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
 - Dampak sebelum perbaikan: pengguna role pegawai tanpa profil `pegawai` bisa melihat semua kunjungan.
 - Bukti setelah perbaikan: login sebagai pegawai tanpa profil `pegawai`, `GET /dashboard/tugas` mengembalikan `kunjungans`, `kunjungan`, dan `items` kosong.
 
-#### F-04: Timezone aplikasi UTC, bukan Asia/Jakarta
+#### F-04: Timezone aplikasi UTC, bukan Asia/Jakarta — FIXED
+- Status: Selesai pada 27 November 2026
 - File: `config/app.php`, `.env`
 - Masalah: config hardcode `'timezone' => 'UTC'`; `APP_TIMEZONE` tidak terbaca.
-- Dampak: jam layanan, rating hari ini, dan waktu tampil dapat salah.
+- Dampak sebelum perbaikan: jam layanan, rating hari ini, dan waktu tampil dapat salah.
+- Bukti setelah perbaikan: `config('app.timezone')` = `Asia/Jakarta`; `now()` = `2026-11-27T23:55:14+07:00`; `today()` = `2026-11-27`.
 
 #### F-05: Submit ganda tidak dicegah di server
 - File: `app/Http/Controllers/Guest/KunjunganController.php`
