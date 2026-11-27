@@ -192,10 +192,16 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
   - link Detail tersedia.
   - `npx tsc --noEmit` dan `npm run build` lulus.
 
-#### F-13: Master data UI masih placeholder
-- File: 22 halaman `Dashboard/Units|Pegawai|JamLayanan|Faq|Users/*`
+#### F-13: Master data UI masih placeholder — FIXED
+- Status: Selesai pada 28 November 2026
+- File: 20 halaman `Dashboard/Units|Pegawai|JamLayanan|Faq|Users/*`
 - Masalah: hanya `JSON.stringify(props)`.
 - Backend CRUD ada, tetapi tidak dapat dipakai dari UI.
+- Bukti setelah perbaikan:
+  - halaman Index, Create, Edit, Show untuk units, pegawai, jam layanan, FAQ, dan users diimplementasikan.
+  - form create/edit memakai shadcn Input, Select, Textarea, Checkbox, Button.
+  - daftar data menampilkan aksi Detail, Edit, Hapus.
+  - `npx tsc --noEmit` dan `npm run build` lulus.
 
 #### F-14: Rekap dan Ringkasan UI masih JSON dump
 - File: `resources/js/Pages/Dashboard/Rekap/Index.tsx`, `resources/js/Pages/Dashboard/Ringkasan/Index.tsx`
