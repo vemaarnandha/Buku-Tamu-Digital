@@ -122,10 +122,12 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
 - Desain Fase 3 menyebut validasi server mencegah submit ganda; saat ini belum ada.
 - Bukti setelah perbaikan: submit kedua dengan nomor HP yang sama dalam 5 menit mengembalikan redirect ke status kunjungan aktif; jumlah kunjungan tidak bertambah.
 
-#### F-06: `waktu_selesai` tidak diisi saat `tidak_terlayani`
+#### F-06: `waktu_selesai` tidak diisi saat `tidak_terlayani` — FIXED
+- Status: Selesai pada 28 November 2026
 - File: `app/Http/Controllers/Dashboard/KunjunganController.php`
 - Masalah: `waktu_selesai` hanya diset jika target `Selesai`.
 - Desain §4.1: `waktu_selesai` diisi saat `selesai` atau `tidak_terlayani`.
+- Bukti setelah perbaikan: status kunjungan uji diubah menjadi `tidak_terlayani`, `waktu_selesai` terisi `2026-11-28T00:06:00+00:00`, dan `alasan_tidak_terlayani` tersimpan.
 
 #### F-07: Pegawai dapat ditugaskan lintas unit dan tanpa guard status
 - File: `app/Http/Controllers/Dashboard/KunjunganController.php`

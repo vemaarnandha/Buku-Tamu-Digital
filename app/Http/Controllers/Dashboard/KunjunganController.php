@@ -232,6 +232,10 @@ class KunjunganController extends Controller
             }
         }
 
+        if ($target === StatusKunjungan::TidakTerlayani && $kunjungan->waktu_selesai === null) {
+            $updates['waktu_selesai'] = now();
+        }
+
         $kunjungan->forceFill($updates)->save();
 
         return redirect()->back()->with('success', 'Status diperbarui.');
