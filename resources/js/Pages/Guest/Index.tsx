@@ -51,6 +51,8 @@ export default function Form({
         }
     }, [tamu, no_hp]);
 
+    const nomorTidakValid = Boolean(data.no_hp.trim()) && no_hp === null && !tamu;
+
     const cekNomor = () => {
         if (!data.no_hp.trim()) {
             return;
@@ -89,7 +91,7 @@ export default function Form({
                     <CardContent>
                         {diLuarJamLayanan && (
                             <div className="mb-4 rounded-lg border border-amber-400/40 bg-amber-500/10 p-3 text-sm text-amber-200">
-                                Perhatian: saat ini di luar jam layanan
+                                Perhatian: saat ini di luar jam layanan (semua unit)
                                 {jamLayananHariIni.length > 0
                                     ? ` (${jamLayananHariIni.join(', ')})`
                                     : ''}
@@ -99,7 +101,7 @@ export default function Form({
 
                         {jamLayananHariIni.length > 0 && (
                             <p className="mb-4 text-xs text-muted-foreground">
-                                Jam layanan hari ini: {jamLayananHariIni.join(', ')}
+                                Jam layanan hari ini (semua unit): {jamLayananHariIni.join(', ')}
                             </p>
                         )}
 
@@ -138,6 +140,12 @@ export default function Form({
                                     message={errors.no_hp}
                                     className="mt-2"
                                 />
+                                {nomorTidakValid && (
+                                    <InputError
+                                        message="Nomor HP tidak valid."
+                                        className="mt-2"
+                                    />
+                                )}
                             </div>
 
                             <div className="space-y-2">

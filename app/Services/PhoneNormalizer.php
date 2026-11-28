@@ -16,8 +16,6 @@ class PhoneNormalizer
             $digits = '62'.substr($digits, 1);
         } elseif (str_starts_with($digits, '8')) {
             $digits = '62'.$digits;
-        } elseif (str_starts_with($digits, '+62')) {
-            // already stripped; fall through
         }
 
         if (! str_starts_with($digits, '62')) {

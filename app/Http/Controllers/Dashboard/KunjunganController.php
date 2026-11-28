@@ -65,10 +65,7 @@ class KunjunganController extends Controller
 
         return Inertia::render('Dashboard/Kunjungan/Index', [
             'kunjungans' => $formatted,
-            'kunjungan' => $formatted,
-            'items' => $formatted,
             'stats' => $stats,
-            'statistik' => $stats,
             'filters' => $request->only([
                 'status', 'klasifikasi_status', 'perlu_ditinjau', 'tanpa_pegawai',
                 'menunggu_lama', 'unit_id',

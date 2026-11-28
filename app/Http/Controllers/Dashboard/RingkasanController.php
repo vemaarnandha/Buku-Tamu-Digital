@@ -23,8 +23,11 @@ class RingkasanController extends Controller
 
         $cacheKey = 'ringkasan_mingguan:'.$start->toDateString().':'.$end->toDateString();
 
+        $wasCached = Cache::has($cacheKey);
+
         if ($request->boolean('refresh')) {
             Cache::forget($cacheKey);
+            $wasCached = false;
         }
 
         $data = Cache::remember($cacheKey, now()->addHour(), function () use ($start, $end) {
@@ -40,7 +43,7 @@ class RingkasanController extends Controller
             'per_unit' => $data['per_unit'],
             'kategori_terbanyak' => $data['kategori_terbanyak'],
             'narasi' => $data['narasi'],
-            'cached' => true,
+            'cached' => $wasCached,
         ]);
     }
 

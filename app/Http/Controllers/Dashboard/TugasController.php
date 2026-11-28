@@ -39,8 +39,6 @@ class TugasController extends Controller
 
         return Inertia::render('Dashboard/Tugas/Index', [
             'kunjungans' => $kunjungans,
-            'kunjungan' => $kunjungans,
-            'items' => $kunjungans,
         ]);
     }
 }

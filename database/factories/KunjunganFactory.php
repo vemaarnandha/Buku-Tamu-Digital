@@ -19,7 +19,7 @@ class KunjunganFactory extends Factory
     public function definition(): array
     {
         return [
-            'kode_publik' => Str::random(12),
+            'kode_publik' => Str::lower(Str::random(12)),
             'tamu_id' => Tamu::factory(),
             'unit_id' => null,
             'pegawai_id' => null,

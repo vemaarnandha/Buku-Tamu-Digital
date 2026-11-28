@@ -18,7 +18,7 @@ class KunjunganSeeder extends Seeder
         $tamu = Tamu::factory()->create();
 
         Kunjungan::create([
-            'kode_publik' => Str::random(12),
+            'kode_publik' => Str::lower(Str::random(12)),
             'tamu_id' => $tamu->id,
             'unit_id' => $unit?->id,
             'keperluan' => 'Ingin konsultasi data.',
