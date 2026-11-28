@@ -13,21 +13,92 @@ import {
 import { Link, usePage } from '@inertiajs/react';
 import { PropsWithChildren, ReactNode, useState } from 'react';
 
+type NavItem = {
+    label: string;
+    href: string;
+    active: boolean;
+    roles: string[];
+};
+
 export default function Authenticated({
     header,
     children,
 }: PropsWithChildren<{ header?: ReactNode }>) {
-    const user = usePage().props.auth.user;
+    const user = usePage().props.auth.user as { name: string; email: string; role?: string } | null;
+    const role = user?.role ?? '';
 
     const [showingNavigationDropdown, setShowingNavigationDropdown] =
         useState(false);
 
-    const initials = (user.name ?? '')
+    const initials = (user?.name ?? '')
         .split(' ')
         .map((part: string) => part.charAt(0))
         .join('')
         .slice(0, 2)
         .toUpperCase();
+
+    const navItems: NavItem[] = [
+        {
+            label: 'Dashboard',
+            href: route('dashboard'),
+            active: Boolean(route().current('dashboard')),
+            roles: ['admin', 'resepsionis', 'pegawai', 'pimpinan'],
+        },
+        {
+            label: 'Antrean',
+            href: route('dashboard.kunjungan.index'),
+            active: Boolean(route().current('dashboard.kunjungan.*')),
+            roles: ['admin', 'resepsionis'],
+        },
+        {
+            label: 'Tugas Saya',
+            href: route('dashboard.tugas.index'),
+            active: Boolean(route().current('dashboard.tugas.*')),
+            roles: ['pegawai'],
+        },
+        {
+            label: 'Rekap',
+            href: route('dashboard.rekap.index'),
+            active: Boolean(route().current('dashboard.rekap.*')),
+            roles: ['admin', 'resepsionis', 'pimpinan'],
+        },
+        {
+            label: 'Ringkasan',
+            href: route('dashboard.ringkasan.index'),
+            active: Boolean(route().current('dashboard.ringkasan.*')),
+            roles: ['admin', 'pimpinan'],
+        },
+        {
+            label: 'Units',
+            href: route('dashboard.units.index'),
+            active: Boolean(route().current('dashboard.units.*')),
+            roles: ['admin', 'resepsionis'],
+        },
+        {
+            label: 'Pegawai',
+            href: route('dashboard.pegawai.index'),
+            active: Boolean(route().current('dashboard.pegawai.*')),
+            roles: ['admin', 'resepsionis'],
+        },
+        {
+            label: 'Jam Layanan',
+            href: route('dashboard.jam-layanan.index'),
+            active: Boolean(route().current('dashboard.jam-layanan.*')),
+            roles: ['admin', 'resepsionis'],
+        },
+        {
+            label: 'FAQ',
+            href: route('dashboard.faq.index'),
+            active: Boolean(route().current('dashboard.faq.*')),
+            roles: ['admin', 'resepsionis'],
+        },
+        {
+            label: 'Users',
+            href: route('dashboard.users.index'),
+            active: Boolean(route().current('dashboard.users.*')),
+            roles: ['admin'],
+        },
+    ].filter((item) => item.roles.includes(role));
 
     return (
         <div className="min-h-screen bg-background">
@@ -41,18 +112,21 @@ export default function Authenticated({
                                 </Link>
                             </div>
 
-                            <div className="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                                <Link
-                                    href={route('dashboard')}
-                                    className={
-                                        'inline-flex items-center border-b-2 px-1 pt-1 text-sm font-medium leading-5 transition duration-150 ease-in-out ' +
-                                        (route().current('dashboard')
-                                            ? 'border-primary text-foreground'
-                                            : 'border-transparent text-muted-foreground hover:border-white/20 hover:text-foreground')
-                                    }
-                                >
-                                    Dashboard
-                                </Link>
+                            <div className="hidden space-x-6 sm:-my-px sm:ms-10 sm:flex">
+                                {navItems.map((item) => (
+                                    <Link
+                                        key={item.label}
+                                        href={item.href}
+                                        className={
+                                            'inline-flex items-center border-b-2 px-1 pt-1 text-sm font-medium leading-5 transition duration-150 ease-in-out ' +
+                                            (item.active
+                                                ? 'border-primary text-foreground'
+                                                : 'border-transparent text-muted-foreground hover:border-white/20 hover:text-foreground')
+                                        }
+                                    >
+                                        {item.label}
+                                    </Link>
+                                ))}
                             </div>
                         </div>
 
@@ -67,13 +141,13 @@ export default function Authenticated({
                                         </AvatarFallback>
                                     </Avatar>
                                     <span className="text-sm font-medium">
-                                        {user.name}
+                                        {user?.name}
                                     </span>
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="end" className="w-48">
                                     <DropdownMenuGroup>
                                         <DropdownMenuLabel>
-                                            {user.email}
+                                            {user?.email}
                                         </DropdownMenuLabel>
                                     </DropdownMenuGroup>
                                     <DropdownMenuSeparator />
@@ -152,21 +226,24 @@ export default function Authenticated({
                     }
                 >
                     <div className="space-y-1 pb-3 pt-2">
-                        <Link
-                            href={route('dashboard')}
-                            className="block border-l-4 border-transparent py-2 pe-4 ps-3 text-base font-medium text-muted-foreground hover:border-white/20 hover:bg-white/5 hover:text-foreground"
-                        >
-                            Dashboard
-                        </Link>
+                        {navItems.map((item) => (
+                            <Link
+                                key={item.label}
+                                href={item.href}
+                                className="block border-l-4 border-transparent py-2 pe-4 ps-3 text-base font-medium text-muted-foreground hover:border-white/20 hover:bg-white/5 hover:text-foreground"
+                            >
+                                {item.label}
+                            </Link>
+                        ))}
                     </div>
 
                     <div className="border-t border-white/10 pb-1 pt-4">
                         <div className="px-4">
                             <div className="text-base font-medium text-foreground">
-                                {user.name}
+                                {user?.name}
                             </div>
                             <div className="text-sm font-medium text-muted-foreground">
-                                {user.email}
+                                {user?.email}
                             </div>
                         </div>
 

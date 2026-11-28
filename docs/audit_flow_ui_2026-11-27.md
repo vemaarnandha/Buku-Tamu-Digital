@@ -255,9 +255,17 @@ Catatan: user menyebut `docs/rancangan_app/*.img`, tetapi file aktual berekstens
   - `config('app.timezone')` = `Asia/Jakarta`
   - `php artisan test --compact` lulus.
 
-#### F-20: Navigasi dashboard tidak role-aware
+#### F-20: Navigasi dashboard tidak role-aware — FIXED
+- Status: Selesai pada 28 November 2026
 - File: `resources/js/Layouts/AuthenticatedLayout.tsx`
 - Masalah: hanya link “Dashboard”, tidak ada navigasi ke units, pegawai, jam layanan, FAQ, users, rekap, ringkasan, tugas.
+- Bukti setelah perbaikan:
+  - menu difilter berdasarkan role.
+  - admin/resepsionis melihat Antrean, Units, Pegawai, Jam Layanan, FAQ.
+  - admin melihat Users.
+  - pegawai melihat Tugas Saya.
+  - pimpinan melihat Rekap dan Ringkasan.
+  - `npx tsc --noEmit` dan `npm run build` lulus.
 
 ### Temuan rendah
 
