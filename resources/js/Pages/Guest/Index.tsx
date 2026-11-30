@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import InteractiveNeuralVortexBackground from '@/components/ui/interactive-neural-vortex-background';
 
 type Tamu = {
     id: number;
@@ -77,8 +78,8 @@ export default function Form({
         <>
             <Head title="Buku Tamu Digital" />
 
-            <main className="flex min-h-screen items-center justify-center bg-background px-4 py-8">
-                <Card className="w-full max-w-2xl">
+            <InteractiveNeuralVortexBackground className="flex min-h-screen items-center justify-center px-4 py-8">
+                <Card className="w-full max-w-2xl rounded-3xl border-2 border-white/10 !bg-transparent shadow-none backdrop-blur-md">
                     <CardHeader>
                         <p className="text-sm font-medium text-muted-foreground">
                             Buku Tamu Digital
@@ -266,7 +267,7 @@ export default function Form({
                         </form>
                     </CardContent>
                 </Card>
-            </main>
+            </InteractiveNeuralVortexBackground>
         </>
     );
 }
