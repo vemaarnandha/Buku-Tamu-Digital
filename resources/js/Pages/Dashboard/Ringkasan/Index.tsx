@@ -2,8 +2,9 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Head, router } from '@inertiajs/react';
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
+
+const BarChartCard = lazy(() => import('@/components/charts/bar-chart'));
 
 type PerUnit = { unit: string; total: number };
 type Kategori = { kategori: string; total: number };
@@ -66,30 +67,18 @@ export default function RingkasanIndex(props: any) {
                     <Card>
                         <CardHeader><CardTitle>Kunjungan per Unit</CardTitle></CardHeader>
                         <CardContent className="h-80">
-                            <ResponsiveContainer width="100%" height="100%">
-                                <BarChart data={unitChartData}>
-                                    <CartesianGrid strokeDasharray="3 3" />
-                                    <XAxis dataKey="name" />
-                                    <YAxis allowDecimals={false} />
-                                    <Tooltip />
-                                    <Bar dataKey="total" fill="var(--color-primary)" />
-                                </BarChart>
-                            </ResponsiveContainer>
+                            <Suspense fallback={<div className="h-80 w-full animate-pulse rounded-md bg-muted/40" />}>
+                                <BarChartCard data={unitChartData} xKey="name" yKey="total" />
+                            </Suspense>
                         </CardContent>
                     </Card>
 
                     <Card>
                         <CardHeader><CardTitle>Kategori Terbanyak</CardTitle></CardHeader>
                         <CardContent className="h-80">
-                            <ResponsiveContainer width="100%" height="100%">
-                                <BarChart data={kategoriChartData}>
-                                    <CartesianGrid strokeDasharray="3 3" />
-                                    <XAxis dataKey="name" />
-                                    <YAxis allowDecimals={false} />
-                                    <Tooltip />
-                                    <Bar dataKey="total" fill="var(--color-primary)" />
-                                </BarChart>
-                            </ResponsiveContainer>
+                            <Suspense fallback={<div className="h-80 w-full animate-pulse rounded-md bg-muted/40" />}>
+                                <BarChartCard data={kategoriChartData} xKey="name" yKey="total" />
+                            </Suspense>
                         </CardContent>
                     </Card>
 

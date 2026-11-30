@@ -1,62 +1,14 @@
 import { Head } from '@inertiajs/react';
-import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
-type HasilFaq = {
-    jawaban: string;
-    sumber: number[];
-};
-
-function csrfToken(): string | null {
-    const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]+)/);
-
-    return match ? decodeURIComponent(match[1]) : null;
-}
+import { useFaqAsk } from '@/hooks/use-faq-ask';
 
 export default function FaqIndex() {
-    const [pertanyaan, setPertanyaan] = useState('');
-    const [hasil, setHasil] = useState<HasilFaq | null>(null);
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
-
-    const tanya = async (e: React.FormEvent) => {
-        e.preventDefault();
-
-        if (!pertanyaan.trim()) {
-            return;
-        }
-
-        setLoading(true);
-        setError(null);
-
-        try {
-            const response = await fetch('/faq/tanya', {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: {
-                    'Content-Type': 'application/json',
-                    Accept: 'application/json',
-                    ...(csrfToken() ? { 'X-XSRF-TOKEN': csrfToken()! } : {}),
-                },
-                body: JSON.stringify({ pertanyaan }),
-            });
-
-            if (!response.ok) {
-                throw new Error('Permintaan gagal.');
-            }
-
-            const data = (await response.json()) as HasilFaq;
-            setHasil(data);
-        } catch {
-            setError('Asisten FAQ tidak dapat dihubungi. Silakan tanya petugas.');
-        } finally {
-            setLoading(false);
-        }
-    };
+    const { pertanyaan, setPertanyaan, hasil, loading, error, tanya } =
+        useFaqAsk();
 
     return (
         <>

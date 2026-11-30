@@ -47,9 +47,9 @@ export default function FaqIndex({ faqs }: any) {
                                                     <Link href={route('dashboard.faq.edit', f.id)} className="text-sm text-primary">
                                                         Edit
                                                     </Link>
-                                                    <button type="button" onClick={() => hapus(f.id)} className="text-sm text-destructive">
+                                                    <Button type="button" variant="destructive" size="sm" onClick={() => hapus(f.id)}>
                                                         Hapus
-                                                    </button>
+                                                    </Button>
                                                 </div>
                                             </div>
                                         </div>

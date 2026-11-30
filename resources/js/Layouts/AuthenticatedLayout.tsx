@@ -13,18 +13,14 @@ import {
 import { Link, usePage } from '@inertiajs/react';
 import { PropsWithChildren, ReactNode, useState } from 'react';
 
-type NavItem = {
-    label: string;
-    href: string;
-    active: boolean;
-    roles: string[];
-};
+import type { User } from '@/types';
+import { buildNavItems } from '@/lib/navigation';
 
 export default function Authenticated({
     header,
     children,
 }: PropsWithChildren<{ header?: ReactNode }>) {
-    const user = usePage().props.auth.user as { name: string; email: string; role?: string } | null;
+    const user = usePage().props.auth.user as User | null;
     const role = user?.role ?? '';
 
     const [showingNavigationDropdown, setShowingNavigationDropdown] =
@@ -37,68 +33,7 @@ export default function Authenticated({
         .slice(0, 2)
         .toUpperCase();
 
-    const navItems: NavItem[] = [
-        {
-            label: 'Dashboard',
-            href: route('dashboard'),
-            active: Boolean(route().current('dashboard')),
-            roles: ['admin', 'resepsionis', 'pegawai', 'pimpinan'],
-        },
-        {
-            label: 'Antrean',
-            href: route('dashboard.kunjungan.index'),
-            active: Boolean(route().current('dashboard.kunjungan.*')),
-            roles: ['admin', 'resepsionis'],
-        },
-        {
-            label: 'Tugas Saya',
-            href: route('dashboard.tugas.index'),
-            active: Boolean(route().current('dashboard.tugas.*')),
-            roles: ['pegawai'],
-        },
-        {
-            label: 'Rekap',
-            href: route('dashboard.rekap.index'),
-            active: Boolean(route().current('dashboard.rekap.*')),
-            roles: ['admin', 'resepsionis', 'pimpinan'],
-        },
-        {
-            label: 'Ringkasan',
-            href: route('dashboard.ringkasan.index'),
-            active: Boolean(route().current('dashboard.ringkasan.*')),
-            roles: ['admin', 'pimpinan'],
-        },
-        {
-            label: 'Units',
-            href: route('dashboard.units.index'),
-            active: Boolean(route().current('dashboard.units.*')),
-            roles: ['admin', 'resepsionis'],
-        },
-        {
-            label: 'Pegawai',
-            href: route('dashboard.pegawai.index'),
-            active: Boolean(route().current('dashboard.pegawai.*')),
-            roles: ['admin', 'resepsionis'],
-        },
-        {
-            label: 'Jam Layanan',
-            href: route('dashboard.jam-layanan.index'),
-            active: Boolean(route().current('dashboard.jam-layanan.*')),
-            roles: ['admin', 'resepsionis'],
-        },
-        {
-            label: 'FAQ',
-            href: route('dashboard.faq.index'),
-            active: Boolean(route().current('dashboard.faq.*')),
-            roles: ['admin', 'resepsionis'],
-        },
-        {
-            label: 'Users',
-            href: route('dashboard.users.index'),
-            active: Boolean(route().current('dashboard.users.*')),
-            roles: ['admin'],
-        },
-    ].filter((item) => item.roles.includes(role));
+    const navItems = buildNavItems(role);
 
     return (
         <div className="min-h-screen bg-background">
