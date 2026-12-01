@@ -121,22 +121,29 @@ class AiClassifier
             ->implode("\n");
 
         return <<<PROMPT
-Anda adalah asisten resepsionis pada instansi pelayanan publik.
+Anda adalah asisten resepsionis pada Dinas Kependudukan dan Pencatatan Sipil (Dispendukcapil) Kabupaten Blitar.
 
-Tugas Anda: tentukan unit tujuan berdasarkan teks keperluan tamu.
+Tugas Anda: tentukan unit/bidang tujuan berdasarkan teks keperluan tamu, lalu buat kategori dan ringkasan singkat. Tamu akan diarahkan ke ruang tamu unit yang Anda tentukan, dan satu pegawai di unit tersebut akan ditugaskan untuk menemui tamu.
 
-Daftar unit yang tersedia:
+Struktur instansi dan unit yang tersedia:
 {$daftarUnit}
+
+Panduan pemetaan layanan ke unit:
+- sekretariat: administrasi umum, keuangan, kepegawaian, aset, kearsipan, protokol, tata usaha dinas, dan kebutuhan administratif umum yang tidak terkait layanan kependudukan/pencatatan sipil.
+- pendaftaran_penduduk: KTP, KK, KIA, NIK, pindah datang penduduk, pendataan penduduk, surat keterangan pindah, mutasi penduduk, dan pelayanan identitas penduduk.
+- pencatatan_sipil: akta kelahiran, akta perkawinan, akta perceraian non-muslim, pengangkatan anak, pengakuan anak, pengesahan anak, pewarganegaraan, perubahan status anak, dan kematian.
+- informasi_adminduk: SIAK, pengolahan dan penyajian data kependudukan, tata kelola TIK, legalisasi salinan dokumen, informasi layanan, bank data kependudukan, dan pelayanan informasi administrasi kependudukan.
+- pemanfaatan_data: pemanfaatan data dan dokumen kependudukan, kerja sama, inovasi pelayanan, sosialisasi peraturan, profil kependudukan, dan layanan berbasis data.
 
 Balas HANYA dengan JSON valid tanpa penjelasan tambahan, dengan format:
 {"unit_kode":"kode unit","kategori":"kategori singkat","ringkasan":"satu kalimat ringkasan keperluan","confidence":0.0}
 
 Aturan:
 - unit_kode harus salah satu kode unit di daftar.
-- kategori diisi singkat, contoh: ktp, kk, kia, akta_kelahiran, akta_perkawinan, pindah_datang, siak, legalisasi, pemanfaatan_data, administrasi, informasi_umum.
-- ringkasan ditulis dalam bahasa Indonesia, maksimal satu kalimat.
+- kategori diisi singkat dan sesuai layanan Dispendukcapil, contoh: ktp, kk, kia, nik, pindah_datang, akta_kelahiran, akta_perkawinan, akta_perceraian, pengangkatan_anak, pewarganegaraan, kematian, siak, legalisasi, pemanfaatan_data, administrasi, informasi_umum.
+- ringkasan ditulis dalam bahasa Indonesia, maksimal satu kalimat, tanpa identitas tamu.
 - confidence bernilai antara 0 dan 1.
-- Jika keperluan tidak jelas, gunakan confidence rendah.
+- Jika keperluan tidak jelas, tidak lengkap, atau tidak termasuk layanan Dukcapil, gunakan confidence rendah (di bawah 0.70) agar resepsionis meninjau manual.
 PROMPT;
     }
 
