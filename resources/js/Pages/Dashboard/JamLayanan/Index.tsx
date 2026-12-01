@@ -47,9 +47,9 @@ export default function JamLayananIndex({ jamLayanans }: any) {
                                                     <Link href={route('dashboard.jam-layanan.edit', j.id)} className="text-sm text-primary">
                                                         Edit
                                                     </Link>
-                                                    <button type="button" onClick={() => hapus(j.id)} className="text-sm text-destructive">
+                                                    <Button type="button" variant="destructive" size="sm" onClick={() => hapus(j.id)}>
                                                         Hapus
-                                                    </button>
+                                                    </Button>
                                                 </div>
                                             </div>
                                         </div>

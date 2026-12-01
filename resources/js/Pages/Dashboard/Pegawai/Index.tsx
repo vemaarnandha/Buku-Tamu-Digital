@@ -49,9 +49,9 @@ export default function PegawaiIndex({ pegawais }: any) {
                                                     <Link href={route('dashboard.pegawai.edit', p.id)} className="text-sm text-primary">
                                                         Edit
                                                     </Link>
-                                                    <button type="button" onClick={() => hapus(p.id)} className="text-sm text-destructive">
+                                                    <Button type="button" variant="destructive" size="sm" onClick={() => hapus(p.id)}>
                                                         Hapus
-                                                    </button>
+                                                    </Button>
                                                 </div>
                                             </div>
                                         </div>

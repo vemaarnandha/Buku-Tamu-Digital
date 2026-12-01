@@ -1,8 +1,10 @@
 import { Head, Link, router } from '@inertiajs/react';
-import { useEffect, useState } from 'react';
+import { useFaqAsk } from '@/hooks/use-faq-ask';
+import { usePolling } from '@/hooks/use-polling';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { StatusAlert } from '@/components/ui/status-alert';
 import { Textarea } from '@/components/ui/textarea';
 
 type Kunjungan = {
@@ -26,59 +28,22 @@ function csrfToken(): string | null {
 }
 
 export default function Status({ kunjungan }: { kunjungan: Kunjungan }) {
-    const [pertanyaanFaq, setPertanyaanFaq] = useState('');
-    const [jawabanFaq, setJawabanFaq] = useState<string | null>(null);
-    const [sumberFaq, setSumberFaq] = useState<number[]>([]);
-    const [faqLoading, setFaqLoading] = useState(false);
-    const [faqError, setFaqError] = useState<string | null>(null);
+    const {
+        pertanyaan: pertanyaanFaq,
+        setPertanyaan: setPertanyaanFaq,
+        hasil: hasilFaq,
+        loading: faqLoading,
+        error: faqError,
+        tanya: tanyaFaq,
+    } = useFaqAsk();
 
-    const tanyaFaq = async (e: React.FormEvent) => {
-        e.preventDefault();
-
-        if (!pertanyaanFaq.trim()) {
-            return;
-        }
-
-        setFaqLoading(true);
-        setFaqError(null);
-
-        try {
-            const response = await fetch('/faq/tanya', {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: {
-                    'Content-Type': 'application/json',
-                    Accept: 'application/json',
-                    ...(csrfToken() ? { 'X-XSRF-TOKEN': csrfToken()! } : {}),
-                },
-                body: JSON.stringify({ pertanyaan: pertanyaanFaq }),
-            });
-
-            if (!response.ok) {
-                throw new Error('Permintaan gagal.');
-            }
-
-            const data = (await response.json()) as { jawaban: string; sumber: number[] };
-            setJawabanFaq(data.jawaban);
-            setSumberFaq(data.sumber ?? []);
-        } catch {
-            setFaqError('Asisten FAQ tidak dapat dihubungi. Silakan tanya petugas.');
-        } finally {
-            setFaqLoading(false);
-        }
-    };
-
-    useEffect(() => {
-        if (kunjungan.klasifikasi_status !== 'diproses') {
-            return;
-        }
-
-        const id = window.setInterval(() => {
+    usePolling(
+        () => {
             router.reload({ only: ['kunjungan'] });
-        }, 3000);
-
-        return () => window.clearInterval(id);
-    }, [kunjungan.klasifikasi_status]);
+        },
+        3000,
+        kunjungan.klasifikasi_status === 'diproses',
+    );
 
     const isDiproses = kunjungan.klasifikasi_status === 'diproses';
     const isPerluDitinjau = kunjungan.klasifikasi_status === 'perlu_ditinjau';
@@ -111,22 +76,22 @@ export default function Status({ kunjungan }: { kunjungan: Kunjungan }) {
                         </p>
 
                         {isDiproses && (
-                            <div className="rounded-lg border border-sky-400/40 bg-sky-500/10 p-4 text-sm text-sky-200">
+                            <StatusAlert variant="info">
                                 Keperluan Anda sedang diproses...
                                 <br />
                                 Menunggu klasifikasi AI. Halaman ini diperbarui
                                 otomatis.
-                            </div>
+                            </StatusAlert>
                         )}
 
                         {isPerluDitinjau && (
-                            <div className="rounded-lg border border-amber-400/40 bg-amber-500/10 p-4 text-sm text-amber-200">
+                            <StatusAlert variant="warning">
                                 Petugas resepsionis akan mengarahkan Anda.
-                            </div>
+                            </StatusAlert>
                         )}
 
                         {isArahan && (
-                            <div className="rounded-lg border border-emerald-400/40 bg-emerald-500/10 p-4 text-sm text-emerald-200">
+                            <StatusAlert variant="success">
                                 <p className="text-lg font-semibold">
                                     Silakan ke {kunjungan.unit!.lokasi_ruang}
                                 </p>
@@ -139,16 +104,16 @@ export default function Status({ kunjungan }: { kunjungan: Kunjungan }) {
                                 <p className="mt-1">
                                     Keperluan: {kunjungan.keperluan}
                                 </p>
-                            </div>
+                            </StatusAlert>
                         )}
 
                         {kunjungan.status === 'tidak_terlayani' && (
-                            <div className="rounded-lg border border-red-400/40 bg-red-500/10 p-4 text-sm text-red-200">
+                            <StatusAlert variant="danger">
                                 Kunjungan tidak dapat dilayani.
                                 {kunjungan.alasan_tidak_terlayani && (
                                     <span> {kunjungan.alasan_tidak_terlayani}</span>
                                 )}
-                            </div>
+                            </StatusAlert>
                         )}
 
                         {isSelesai && (
@@ -181,12 +146,12 @@ export default function Status({ kunjungan }: { kunjungan: Kunjungan }) {
 
                             {faqError && <p className="text-sm text-destructive">{faqError}</p>}
 
-                            {jawabanFaq && (
+                            {hasilFaq && (
                                 <div className="rounded-lg border border-white/10 bg-card/55 p-3 text-sm">
-                                    <p className="whitespace-pre-wrap">{jawabanFaq}</p>
-                                    {sumberFaq.length > 0 && (
+                                    <p className="whitespace-pre-wrap">{hasilFaq.jawaban}</p>
+                                    {hasilFaq.sumber.length > 0 && (
                                         <p className="mt-2 text-xs text-muted-foreground">
-                                            Sumber FAQ: {sumberFaq.join(', ')}
+                                            Sumber FAQ: {hasilFaq.sumber.join(', ')}
                                         </p>
                                     )}
                                 </div>

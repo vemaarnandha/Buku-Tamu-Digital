@@ -2,8 +2,8 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
+import { FormField } from '@/components/ui/form-field';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import {
     Select,
     SelectContent,
@@ -38,9 +38,8 @@ export default function JamLayananEdit({ jamLayanan, units, hariOptions }: any) 
                         </CardHeader>
                         <CardContent>
                             <form onSubmit={submit} className="space-y-4">
-                                <div className="space-y-2">
-                                    <Label>Unit</Label>
-                                    <Select value={form.data.unit_id} onValueChange={(value) => form.setData('unit_id', value ?? '')}>
+                                <FormField id="unit_id" label="Unit" error={form.errors.unit_id}>
+                                    <Select id="unit_id" name="unit_id" value={form.data.unit_id} onValueChange={(value) => form.setData('unit_id', value ?? '')}>
                                         <SelectTrigger><SelectValue placeholder="Pilih unit" /></SelectTrigger>
                                         <SelectContent>
                                             {(units ?? []).map((u: any) => (
@@ -48,11 +47,9 @@ export default function JamLayananEdit({ jamLayanan, units, hariOptions }: any) 
                                             ))}
                                         </SelectContent>
                                     </Select>
-                                    {form.errors.unit_id && <p className="text-sm text-destructive">{form.errors.unit_id}</p>}
-                                </div>
-                                <div className="space-y-2">
-                                    <Label>Hari</Label>
-                                    <Select value={form.data.hari} onValueChange={(value) => form.setData('hari', value ?? '')}>
+                                </FormField>
+                                <FormField id="hari" label="Hari" error={form.errors.hari}>
+                                    <Select id="hari" name="hari" value={form.data.hari} onValueChange={(value) => form.setData('hari', value ?? '')}>
                                         <SelectTrigger><SelectValue placeholder="Pilih hari" /></SelectTrigger>
                                         <SelectContent>
                                             {(hariOptions ?? []).map((h: string) => (
@@ -60,18 +57,25 @@ export default function JamLayananEdit({ jamLayanan, units, hariOptions }: any) 
                                             ))}
                                         </SelectContent>
                                     </Select>
-                                    {form.errors.hari && <p className="text-sm text-destructive">{form.errors.hari}</p>}
-                                </div>
-                                <div className="space-y-2">
-                                    <Label>Jam Mulai</Label>
-                                    <Input type="time" value={form.data.jam_mulai} onChange={(e) => form.setData('jam_mulai', e.target.value)} />
-                                    {form.errors.jam_mulai && <p className="text-sm text-destructive">{form.errors.jam_mulai}</p>}
-                                </div>
-                                <div className="space-y-2">
-                                    <Label>Jam Selesai</Label>
-                                    <Input type="time" value={form.data.jam_selesai} onChange={(e) => form.setData('jam_selesai', e.target.value)} />
-                                    {form.errors.jam_selesai && <p className="text-sm text-destructive">{form.errors.jam_selesai}</p>}
-                                </div>
+                                </FormField>
+                                <FormField id="jam_mulai" label="Jam Mulai" error={form.errors.jam_mulai}>
+                                    <Input
+                                        id="jam_mulai"
+                                        name="jam_mulai"
+                                        type="time"
+                                        value={form.data.jam_mulai}
+                                        onChange={(e) => form.setData('jam_mulai', e.target.value)}
+                                    />
+                                </FormField>
+                                <FormField id="jam_selesai" label="Jam Selesai" error={form.errors.jam_selesai}>
+                                    <Input
+                                        id="jam_selesai"
+                                        name="jam_selesai"
+                                        type="time"
+                                        value={form.data.jam_selesai}
+                                        onChange={(e) => form.setData('jam_selesai', e.target.value)}
+                                    />
+                                </FormField>
                                 <label className="flex items-center gap-2 text-sm">
                                     <Checkbox checked={form.data.aktif} onCheckedChange={(checked) => form.setData('aktif', Boolean(checked))} />
                                     Aktif

@@ -60,13 +60,9 @@ export default function UnitsIndex({ units }: { units: Unit[] }) {
                                                     <Link href={route('dashboard.units.edit', unit.id)} className="text-sm text-primary">
                                                         Edit
                                                     </Link>
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => hapus(unit.id)}
-                                                        className="text-sm text-destructive"
-                                                    >
+                                                    <Button type="button" variant="destructive" size="sm" onClick={() => hapus(unit.id)}>
                                                         Hapus
-                                                    </button>
+                                                    </Button>
                                                 </div>
                                             </div>
                                         </div>

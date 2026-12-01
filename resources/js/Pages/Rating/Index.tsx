@@ -16,7 +16,13 @@ type Kunjungan = {
     waktu_selesai: string | null;
 };
 
-export default function RatingIndex({ no_hp, kunjungan, message }: any) {
+type RatingIndexProps = {
+    no_hp?: string | null;
+    kunjungan?: Kunjungan | null;
+    message?: string | null;
+};
+
+export default function RatingIndex({ no_hp, kunjungan, message }: RatingIndexProps) {
     const form = useForm({
         no_hp: no_hp ?? '',
         kunjungan_id: kunjungan?.id ?? '',
@@ -91,7 +97,7 @@ export default function RatingIndex({ no_hp, kunjungan, message }: any) {
                                                 key={value}
                                                 type="button"
                                                 onClick={() => form.setData('nilai', value)}
-                                                className="rounded p-1 text-amber-400 transition hover:scale-110"
+                                                className="rounded p-1 text-amber-400 transition hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                                 aria-label={`Beri ${value} bintang`}
                                             >
                                                 <Star

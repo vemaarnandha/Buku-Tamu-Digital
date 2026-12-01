@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Textarea } from '@/components/ui/textarea';
 import InteractiveNeuralVortexBackground from '@/components/ui/interactive-neural-vortex-background';
 
@@ -170,32 +171,32 @@ export default function Form({
                             <div className="space-y-2">
                                 <Label>Kategori</Label>
 
-                                <div className="flex gap-4">
-                                    <label className="flex items-center gap-2 text-sm">
-                                        <input
-                                            type="radio"
-                                            name="kategori"
+                                <RadioGroup
+                                    value={data.kategori}
+                                    onValueChange={(value) =>
+                                        setData('kategori', value)
+                                    }
+                                    className="flex gap-4"
+                                >
+                                    <div className="flex items-center gap-2">
+                                        <RadioGroupItem
+                                            id="kategori-perorangan"
                                             value="perorangan"
-                                            checked={data.kategori === 'perorangan'}
-                                            onChange={(e) =>
-                                                setData('kategori', e.target.value)
-                                            }
                                         />
-                                        Perorangan
-                                    </label>
-                                    <label className="flex items-center gap-2 text-sm">
-                                        <input
-                                            type="radio"
-                                            name="kategori"
+                                        <Label htmlFor="kategori-perorangan">
+                                            Perorangan
+                                        </Label>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                        <RadioGroupItem
+                                            id="kategori-instansi"
                                             value="instansi"
-                                            checked={data.kategori === 'instansi'}
-                                            onChange={(e) =>
-                                                setData('kategori', e.target.value)
-                                            }
                                         />
-                                        Instansi
-                                    </label>
-                                </div>
+                                        <Label htmlFor="kategori-instansi">
+                                            Instansi
+                                        </Label>
+                                    </div>
+                                </RadioGroup>
 
                                 <InputError
                                     message={errors.kategori}

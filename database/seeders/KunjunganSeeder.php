@@ -14,16 +14,16 @@ class KunjunganSeeder extends Seeder
 {
     public function run(): void
     {
-        $unit = Unit::first();
+        $unit = Unit::where('kode', 'pendaftaran_penduduk')->first() ?? Unit::first();
         $tamu = Tamu::factory()->create();
 
         Kunjungan::create([
             'kode_publik' => Str::lower(Str::random(12)),
             'tamu_id' => $tamu->id,
             'unit_id' => $unit?->id,
-            'keperluan' => 'Ingin konsultasi data.',
-            'kategori' => 'konsultasi_data',
-            'ringkasan_ai' => 'Tamu ingin konsultasi data.',
+            'keperluan' => 'Ingin mengurus KTP dan KK.',
+            'kategori' => 'ktp_kk',
+            'ringkasan_ai' => 'Tamu ingin mengurus KTP dan KK.',
             'status' => StatusKunjungan::Selesai,
             'klasifikasi_status' => KlasifikasiStatus::Otomatis,
             'waktu_datang' => now()->subHour(),
