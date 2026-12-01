@@ -414,12 +414,16 @@ Akun berikut dibuat oleh `DatabaseSeeder` saat menjalankan `php artisan migrate 
 |---|---|---|
 | Admin | `admin@example.com` | Antrean kunjungan + seluruh akses resepsionis + pengguna & peran |
 | Resepsionis | `resepsionis@example.com` | Antrean kunjungan dan pengelolaan operasional |
-| Pegawai Unit Data 1 | `pegawai.data.1@example.com` | Tugas sendiri |
-| Pegawai Unit Data 2 | `pegawai.data.2@example.com` | Tugas sendiri |
-| Pegawai Unit Umum 1 | `pegawai.umum.1@example.com` | Tugas sendiri |
-| Pegawai Unit Umum 2 | `pegawai.umum.2@example.com` | Tugas sendiri |
-| Pegawai Unit Kepegawaian 1 | `pegawai.kepegawaian.1@example.com` | Tugas sendiri |
-| Pegawai Unit Kepegawaian 2 | `pegawai.kepegawaian.2@example.com` | Tugas sendiri |
+| Pegawai Sekretariat 1 | `pegawai.sekretariat.1@example.com` | Tugas sendiri |
+| Pegawai Sekretariat 2 | `pegawai.sekretariat.2@example.com` | Tugas sendiri |
+| Pegawai Pendaftaran Penduduk 1 | `pegawai.pendaftaran_penduduk.1@example.com` | Tugas sendiri |
+| Pegawai Pendaftaran Penduduk 2 | `pegawai.pendaftaran_penduduk.2@example.com` | Tugas sendiri |
+| Pegawai Pencatatan Sipil 1 | `pegawai.pencatatan_sipil.1@example.com` | Tugas sendiri |
+| Pegawai Pencatatan Sipil 2 | `pegawai.pencatatan_sipil.2@example.com` | Tugas sendiri |
+| Pegawai Informasi Adminduk 1 | `pegawai.informasi_adminduk.1@example.com` | Tugas sendiri |
+| Pegawai Informasi Adminduk 2 | `pegawai.informasi_adminduk.2@example.com` | Tugas sendiri |
+| Pegawai Pemanfaatan Data 1 | `pegawai.pemanfaatan_data.1@example.com` | Tugas sendiri |
+| Pegawai Pemanfaatan Data 2 | `pegawai.pemanfaatan_data.2@example.com` | Tugas sendiri |
 | Pimpinan | `pimpinan@example.com` | Rekap & ringkasan (read-only) |
 
 > ⚠️ Akun ini hanya untuk pengembangan, demo, dan pengujian lokal. Ganti atau hapus sebelum aplikasi dipakai di produksi.

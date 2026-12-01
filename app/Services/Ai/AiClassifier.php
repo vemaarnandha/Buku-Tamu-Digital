@@ -133,7 +133,7 @@ Balas HANYA dengan JSON valid tanpa penjelasan tambahan, dengan format:
 
 Aturan:
 - unit_kode harus salah satu kode unit di daftar.
-- kategori diisi singkat, contoh: konsultasi_data, administrasi, pengaduan, kepegawaian, informasi_umum.
+- kategori diisi singkat, contoh: ktp, kk, kia, akta_kelahiran, akta_perkawinan, pindah_datang, siak, legalisasi, pemanfaatan_data, administrasi, informasi_umum.
 - ringkasan ditulis dalam bahasa Indonesia, maksimal satu kalimat.
 - confidence bernilai antara 0 dan 1.
 - Jika keperluan tidak jelas, gunakan confidence rendah.
