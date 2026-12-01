@@ -2,8 +2,8 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
+import { FormField } from '@/components/ui/form-field';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import {
     Select,
@@ -38,9 +38,8 @@ export default function FaqCreate({ units }: any) {
                         </CardHeader>
                         <CardContent>
                             <form onSubmit={submit} className="space-y-4">
-                                <div className="space-y-2">
-                                    <Label>Unit</Label>
-                                    <Select value={form.data.unit_id || 'global'} onValueChange={(value) => form.setData('unit_id', value === 'global' ? '' : (value ?? ''))}>
+                                <FormField id="unit_id" label="Unit" error={form.errors.unit_id}>
+                                    <Select id="unit_id" name="unit_id" value={form.data.unit_id || 'global'} onValueChange={(value) => form.setData('unit_id', value === 'global' ? '' : (value ?? ''))}>
                                         <SelectTrigger><SelectValue placeholder="Pilih unit (opsional)" /></SelectTrigger>
                                         <SelectContent>
                                             <SelectItem value="global">Global</SelectItem>
@@ -49,17 +48,24 @@ export default function FaqCreate({ units }: any) {
                                             ))}
                                         </SelectContent>
                                     </Select>
-                                </div>
-                                <div className="space-y-2">
-                                    <Label>Pertanyaan</Label>
-                                    <Input value={form.data.pertanyaan} onChange={(e) => form.setData('pertanyaan', e.target.value)} />
-                                    {form.errors.pertanyaan && <p className="text-sm text-destructive">{form.errors.pertanyaan}</p>}
-                                </div>
-                                <div className="space-y-2">
-                                    <Label>Jawaban</Label>
-                                    <Textarea value={form.data.jawaban} onChange={(e) => form.setData('jawaban', e.target.value)} rows={4} />
-                                    {form.errors.jawaban && <p className="text-sm text-destructive">{form.errors.jawaban}</p>}
-                                </div>
+                                </FormField>
+                                <FormField id="pertanyaan" label="Pertanyaan" error={form.errors.pertanyaan}>
+                                    <Input
+                                        id="pertanyaan"
+                                        name="pertanyaan"
+                                        value={form.data.pertanyaan}
+                                        onChange={(e) => form.setData('pertanyaan', e.target.value)}
+                                    />
+                                </FormField>
+                                <FormField id="jawaban" label="Jawaban" error={form.errors.jawaban}>
+                                    <Textarea
+                                        id="jawaban"
+                                        name="jawaban"
+                                        value={form.data.jawaban}
+                                        onChange={(e) => form.setData('jawaban', e.target.value)}
+                                        rows={4}
+                                    />
+                                </FormField>
                                 <label className="flex items-center gap-2 text-sm">
                                     <Checkbox checked={form.data.aktif} onCheckedChange={(checked) => form.setData('aktif', Boolean(checked))} />
                                     Aktif

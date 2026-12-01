@@ -2,8 +2,8 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
+import { FormField } from '@/components/ui/form-field';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import {
     Select,
     SelectContent,
@@ -41,9 +41,8 @@ export default function PegawaiCreate({ units, users }: any) {
                         </CardHeader>
                         <CardContent>
                             <form onSubmit={submit} className="space-y-4">
-                                <div className="space-y-2">
-                                    <Label>User</Label>
-                                    <Select value={form.data.user_id || 'kosong'} onValueChange={(value) => form.setData('user_id', value === 'kosong' ? '' : (value ?? ''))}>
+                                <FormField id="user_id" label="User" error={form.errors.user_id}>
+                                    <Select id="user_id" name="user_id" value={form.data.user_id || 'kosong'} onValueChange={(value) => form.setData('user_id', value === 'kosong' ? '' : (value ?? ''))}>
                                         <SelectTrigger><SelectValue placeholder="Pilih user (opsional)" /></SelectTrigger>
                                         <SelectContent>
                                             <SelectItem value="kosong">Tanpa user</SelectItem>
@@ -52,10 +51,9 @@ export default function PegawaiCreate({ units, users }: any) {
                                             ))}
                                         </SelectContent>
                                     </Select>
-                                </div>
-                                <div className="space-y-2">
-                                    <Label>Unit</Label>
-                                    <Select value={form.data.unit_id} onValueChange={(value) => form.setData('unit_id', value ?? '')}>
+                                </FormField>
+                                <FormField id="unit_id" label="Unit" error={form.errors.unit_id}>
+                                    <Select id="unit_id" name="unit_id" value={form.data.unit_id} onValueChange={(value) => form.setData('unit_id', value ?? '')}>
                                         <SelectTrigger><SelectValue placeholder="Pilih unit" /></SelectTrigger>
                                         <SelectContent>
                                             {(units ?? []).map((u: any) => (
@@ -63,28 +61,40 @@ export default function PegawaiCreate({ units, users }: any) {
                                             ))}
                                         </SelectContent>
                                     </Select>
-                                    {form.errors.unit_id && <p className="text-sm text-destructive">{form.errors.unit_id}</p>}
-                                </div>
-                                <div className="space-y-2">
-                                    <Label>Nama</Label>
-                                    <Input value={form.data.nama} onChange={(e) => form.setData('nama', e.target.value)} />
-                                    {form.errors.nama && <p className="text-sm text-destructive">{form.errors.nama}</p>}
-                                </div>
-                                <div className="space-y-2">
-                                    <Label>Jabatan</Label>
-                                    <Input value={form.data.jabatan} onChange={(e) => form.setData('jabatan', e.target.value)} />
-                                    {form.errors.jabatan && <p className="text-sm text-destructive">{form.errors.jabatan}</p>}
-                                </div>
-                                <div className="space-y-2">
-                                    <Label>Nomor WhatsApp</Label>
-                                    <Input value={form.data.no_wa} onChange={(e) => form.setData('no_wa', e.target.value)} />
-                                    {form.errors.no_wa && <p className="text-sm text-destructive">{form.errors.no_wa}</p>}
-                                </div>
-                                <div className="space-y-2">
-                                    <Label>Email</Label>
-                                    <Input type="email" value={form.data.email} onChange={(e) => form.setData('email', e.target.value)} />
-                                    {form.errors.email && <p className="text-sm text-destructive">{form.errors.email}</p>}
-                                </div>
+                                </FormField>
+                                <FormField id="nama" label="Nama" error={form.errors.nama}>
+                                    <Input
+                                        id="nama"
+                                        name="nama"
+                                        value={form.data.nama}
+                                        onChange={(e) => form.setData('nama', e.target.value)}
+                                    />
+                                </FormField>
+                                <FormField id="jabatan" label="Jabatan" error={form.errors.jabatan}>
+                                    <Input
+                                        id="jabatan"
+                                        name="jabatan"
+                                        value={form.data.jabatan}
+                                        onChange={(e) => form.setData('jabatan', e.target.value)}
+                                    />
+                                </FormField>
+                                <FormField id="no_wa" label="Nomor WhatsApp" error={form.errors.no_wa}>
+                                    <Input
+                                        id="no_wa"
+                                        name="no_wa"
+                                        value={form.data.no_wa}
+                                        onChange={(e) => form.setData('no_wa', e.target.value)}
+                                    />
+                                </FormField>
+                                <FormField id="email" label="Email" error={form.errors.email}>
+                                    <Input
+                                        id="email"
+                                        name="email"
+                                        type="email"
+                                        value={form.data.email}
+                                        onChange={(e) => form.setData('email', e.target.value)}
+                                    />
+                                </FormField>
                                 <label className="flex items-center gap-2 text-sm">
                                     <Checkbox checked={form.data.aktif} onCheckedChange={(checked) => form.setData('aktif', Boolean(checked))} />
                                     Aktif

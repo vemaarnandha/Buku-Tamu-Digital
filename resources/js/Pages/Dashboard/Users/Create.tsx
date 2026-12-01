@@ -2,8 +2,8 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
+import { FormField } from '@/components/ui/form-field';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import {
     Select,
     SelectContent,
@@ -38,24 +38,34 @@ export default function UsersCreate({ roles }: any) {
                         </CardHeader>
                         <CardContent>
                             <form onSubmit={submit} className="space-y-4">
-                                <div className="space-y-2">
-                                    <Label>Nama</Label>
-                                    <Input value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} />
-                                    {form.errors.name && <p className="text-sm text-destructive">{form.errors.name}</p>}
-                                </div>
-                                <div className="space-y-2">
-                                    <Label>Email</Label>
-                                    <Input type="email" value={form.data.email} onChange={(e) => form.setData('email', e.target.value)} />
-                                    {form.errors.email && <p className="text-sm text-destructive">{form.errors.email}</p>}
-                                </div>
-                                <div className="space-y-2">
-                                    <Label>Password</Label>
-                                    <Input type="password" value={form.data.password} onChange={(e) => form.setData('password', e.target.value)} />
-                                    {form.errors.password && <p className="text-sm text-destructive">{form.errors.password}</p>}
-                                </div>
-                                <div className="space-y-2">
-                                    <Label>Role</Label>
-                                    <Select value={form.data.role} onValueChange={(value) => form.setData('role', value ?? '')}>
+                                <FormField id="name" label="Nama" error={form.errors.name}>
+                                    <Input
+                                        id="name"
+                                        name="name"
+                                        value={form.data.name}
+                                        onChange={(e) => form.setData('name', e.target.value)}
+                                    />
+                                </FormField>
+                                <FormField id="email" label="Email" error={form.errors.email}>
+                                    <Input
+                                        id="email"
+                                        name="email"
+                                        type="email"
+                                        value={form.data.email}
+                                        onChange={(e) => form.setData('email', e.target.value)}
+                                    />
+                                </FormField>
+                                <FormField id="password" label="Password" error={form.errors.password}>
+                                    <Input
+                                        id="password"
+                                        name="password"
+                                        type="password"
+                                        value={form.data.password}
+                                        onChange={(e) => form.setData('password', e.target.value)}
+                                    />
+                                </FormField>
+                                <FormField id="role" label="Role" error={form.errors.role}>
+                                    <Select id="role" name="role" value={form.data.role} onValueChange={(value) => form.setData('role', value ?? '')}>
                                         <SelectTrigger><SelectValue placeholder="Pilih role" /></SelectTrigger>
                                         <SelectContent>
                                             {(roles ?? []).map((r: string) => (
@@ -63,8 +73,7 @@ export default function UsersCreate({ roles }: any) {
                                             ))}
                                         </SelectContent>
                                     </Select>
-                                    {form.errors.role && <p className="text-sm text-destructive">{form.errors.role}</p>}
-                                </div>
+                                </FormField>
                                 <label className="flex items-center gap-2 text-sm">
                                     <Checkbox checked={form.data.aktif} onCheckedChange={(checked) => form.setData('aktif', Boolean(checked))} />
                                     Aktif
